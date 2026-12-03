@@ -1,0 +1,102 @@
+{
+  "name": "@webship.co/workspace-vaultwarden",
+  "version": "1.0.0",
+  "description": "Vaultwarden for Webship Workspace: the builder (`cmd-vaultwarden-project.sh`) in every sites folder, which runs Vaultwarden, the self-hosted password manager server, from its official image pinned by digest (1.37.5 or 1.36.0) with the web vault it bundles, over HTTPS on every runtime (DDEV's router, or the server's own TLS on Docker Compose, Podman and Kubernetes), its admin token given to the server only as its argon2 hash. Its SQLite database backed up and restored through the core's database hook (the server's own backup, a restore checked first), the Vaultwarden step pack wired into the testing setup of such a project, and its AI items in their folders: two agents, a skill, a command and two prompts for building and testing Vaultwarden projects.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-vaultwarden.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "testing",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "workspacePlugin": {
+    "name": "vaultwarden",
+    "label": "Vaultwarden",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-vaultwarden-project.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-vaultwarden.sh"
+      ],
+      "args": [
+        "scripts/args/arg-vaultwarden.sh"
+      ],
+      "machine": [
+        "scripts/docker-compose.vaultwarden.yaml",
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/vaultwarden-builder.md",
+        "ai/agents/vaultwarden-tester.md"
+      ],
+      "skills": [
+        "ai/skills/vaultwarden-scenarios"
+      ],
+      "commands": [
+        "ai/commands/vaultwarden-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/vaultwarden-build-and-test.md",
+        "ai/prompts/vaultwarden-scenarios-for-a-project.md"
+      ]
+    },
+    "features": [
+      "features/vaultwarden.feature",
+      "features/vaultwarden-runtimes.feature"
+    ],
+    "featuresSite": "cmd-vaultwarden-project.sh ci-vaultwarden --install --runtime docker"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.13",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": []
+}
