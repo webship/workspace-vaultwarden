@@ -1,0 +1,10 @@
+{
+  "--install` from a sites folder (dev,": "--install` من مجلد مواقع (dev،",
+  ".ddev.site: 1.37.5 by default, or `--line 1.36.0`. The web vault needs HTTPS, even on localhost:": ".ddev.site: الإصدار 1.37.5 افتراضيًا، أو `--line 1.36.0`. تحتاج web vault إلى HTTPS، حتى على localhost:",
+  "` sets up webship-js with": "` يجهّز webship-js مع",
+  "Kubernetes over a localhost port-forward. Its admin panel is at /admin, its token in": "Kubernetes عبر توجيه منفذ على localhost. لوحة إدارته على /admin، ورمزه المميز في",
+  "official image by digest with the web vault it bundles, with `bash cmd-vaultwarden-project.sh": "الصورة الرسمية بالبصمة مع web vault المضمّنة فيها، بـ `bash cmd-vaultwarden-project.sh",
+  "pack signs tester and other up through the web vault's forms at its first run. `bash cmd-tools-testing.sh": "تسجّل الحزمة المستخدمَين tester وother عبر نماذج web vault في أول تشغيل لها. `bash cmd-tools-testing.sh",
+  "test, sandboxes, demos), at https://": "test، sandboxes، demos)، على https://",
+  "Vaultwarden": "Vaultwarden"
+}
