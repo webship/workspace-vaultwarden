@@ -2,6 +2,10 @@
 
 # @webship.co/workspace-vaultwarden
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-vaultwarden) · [GitHub](https://github.com/webship/workspace-vaultwarden) · [Issues](https://github.com/webship/workspace-vaultwarden/issues) · [Releases](https://github.com/webship/workspace-vaultwarden/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/vaultwarden) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Vaultwarden for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that runs
 Vaultwarden, the self-hosted password manager server, from its official image with the web vault it bundles; the
 [Vaultwarden step pack](https://github.com/webship/vaultwarden-steps) wired into the testing setup of such a project;
@@ -30,7 +34,7 @@ The workspace is container-based (DDEV by default): a project is a row like any 
 (start, stop, launch, backup, restore, clone, remove, tests) work on it. It needs Webship Workspace 1.0.42 or newer,
 the core with the database hook (webship/workspace#937), and says so on an older one before it makes anything.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -39,6 +43,8 @@ bash core/scripts/plugins.sh --activate vaultwarden --with-needs    # plugins.va
 bash core/scripts/plugins.sh --install vaultwarden                  # the builder, functions, args, AI items
 bash core/scripts/plugins.sh --configure vaultwarden                # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require vaultwarden --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page.
 
@@ -73,6 +79,17 @@ terminal it reads from.
 | `ai/` | The agents, the skill, the command and the prompts |
 | `src/index.ts` | `register(api)`: what the assistant is told about Vaultwarden here |
 | `features/vaultwarden.feature`, `features/vaultwarden-runtimes.feature` | Scenarios for the dashboard's own browser suite |
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Vaultwarden (the build makes them with its own tools).
+
+| User | Role in Vaultwarden | What they can do |
+| --- | --- | --- |
+| `tester` | user (personal vault) | Own vault |
+| `other` | user (personal vault) | Second vault, sharing target |
+
+Roles as Vaultwarden documents them: https://bitwarden.com/help/user-types-access-control/
 
 ## The commands
 
